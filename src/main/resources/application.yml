@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: online-bookstore
+  docker:
+    compose:
+      enabled: false
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:bookstore}
+    username: ${DB_USER:bookstore_user}
+    password: ${DB_PASSWORD:bookstore_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  artemis:
+    mode: native
+    broker-url: tcp://${ARTEMIS_HOST:localhost}:61616
+    user: ${ARTEMIS_USER:artemis}
+    password: ${ARTEMIS_PASSWORD:artemis}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+app:
+  cart:
+    ttl-minutes: 30
+  pricing:
+    vat-rate: 0.20
+  jms:
+    queue:
+      order-status: q.bookstore.order-status
+      inventory: q.bookstore.inventory
+
+logging:
+  level:
+    org.hibernate.SQL: info
+    br.com.bookstore: info
+    org.springframework.web: debug

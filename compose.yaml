@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bookstore-postgres
+    environment:
+      POSTGRES_DB: bookstore
+      POSTGRES_USER: bookstore
+      POSTGRES_PASSWORD: bookstore
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: bookstore-redis
+    ports:
+      - "6379:6379"
+
+  artemis:
+    image: apache/activemq-artemis:latest-alpine
+    container_name: bookstore-artemis
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: artemis
+      ANONYMOUS_LOGIN: "false"
+    ports:
+      - "61616:61616"
+      - "8161:8161"
+
+volumes:
+  postgres_data:
